@@ -15,6 +15,7 @@
 | 构建 | Vite | 7.3.8 |
 | 测试 | Vitest + Testing Library + jsdom | 3.2.7 / 16.3.3 / 26.1.0 |
 | 截图取证 | playwright-core 驱动本机 Edge | 1.65.2 |
+| 录屏取证 | 本机 Edge + ffmpeg（gdigrab 采集），合成为 GIF | ffmpeg 6+ / playwright-core 1.65.2 |
 
 ## 运行与验证
 
@@ -32,6 +33,22 @@ npm run preview      # 本地预览构建产物
 $env:PREVIEW_ORIGIN='<preview 打印出来的本地地址>'
 npm run screenshots  # 写入 docs/evidence/*.png 与 docs/checks/*.log
 ```
+
+AC4 的点击跳转录屏（`docs/evidence/13-ac4-clickthrough.gif`）由 `scripts/record-ac4-clicks.mjs` 现场录制：
+脚本用 playwright-core 以有头窗口驱动本机 Edge，发出真实的指针移动与按下事件，同时用 ffmpeg 的
+`gdigrab` 采集浏览器窗口区域（含地址栏，跳转后的 hash 路由直接可见），最后合成 GIF 并写出逐帧取值日志。
+
+```bash
+$env:PREVIEW_ORIGIN='<preview 打印出来的本地地址>'
+$env:FFMPEG_PATH='<ffmpeg 可执行文件>'   # 若 ffmpeg 已在 PATH 可省略
+node scripts/record-ac4-clicks.mjs       # 写入 docs/evidence/13-ac4-clickthrough.gif 与 docs/checks/ac4-recording.log
+```
+
+录制脚本要求：Windows 可交互桌面、已安装 Edge、ffmpeg 带 `gdigrab` 采集支持。录制时脚本会向页面注入
+一层跟随指针的高亮圆环与点击波纹（仅用于看清点击位置，产品代码与页面本身不含该层，日志中亦有声明）。
+
+这段录屏完整覆盖 AC4 要求的两条路径：① 对接事件「与云栖材料完成首批撮合」展开后点「查看商机详情」→ 商机示意页；
+② 活动事件「报名「产业对接沙龙（第 12 期）」」点卡片主体 → 活动示意页。两次跳转的地址栏 hash 与落地页标题都在同一段录屏里。
 
 ## 原型入口（hash 路由）
 
@@ -56,9 +73,9 @@ src/
   pages/         会员 360 时间线页、画板页、商机与活动示意页
   __tests__/     AC1/AC2/AC3/AC4、筛选、分页用例
   test/          测试环境桩与查询助手
-scripts/         capture-screenshots.mjs（现场取证）
+scripts/         capture-screenshots.mjs（截图取证）、record-ac4-clicks.mjs（AC4 录屏）
 docs/checks/     命令行与取值日志
-docs/evidence/   截图
+docs/evidence/   截图与 AC4 录屏（13-ac4-clickthrough.gif）
 ```
 
 ## 约定与边界

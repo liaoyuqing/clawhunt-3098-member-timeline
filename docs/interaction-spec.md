@@ -95,4 +95,4 @@ POST /api/v1/members/{memberId}/interactions
 | 时间线样例 ≥ 15 条、5 类每类 ≥ 2 条、图标互不相同 | 19 条演示事件（互动 6 / 活动 3 / 对接 4 / 服务 3 / 合同 3），5 个不同图标 |
 | 摘要 < 10 字显示校验提示 | 抽屉 `summary-error`，9 字提示「当前 9 字」 |
 | 4 种状态各一帧画板 | `#/boards` 的 frame-A..frame-D |
-| 点击对接 / 活动事件跳转对应示意页 | 商机示意页 `OPP-3101`、活动示意页 `ACT-4101` |
+| 点击对接 / 活动事件跳转对应示意页 | 商机示意页 `OPP-3101`、活动示意页 `ACT-4101`；跳转过程见录屏 `docs/evidence/13-ac4-clickthrough.gif`，逐帧取值见 `docs/checks/ac4-recording.log` |

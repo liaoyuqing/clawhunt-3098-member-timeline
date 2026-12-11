@@ -1,82 +1,147 @@
-# 干净归档复跑日志（AC1 覆盖自检 / typecheck / test）——机器生成，勿手改
-# 归档来源：https://codeload.github.com/liaoyuqing/clawhunt-3098-member-timeline/zip/refs/heads/main（匿名下载，无任何凭据）
-# 归档：3,903,270 字节 / 75 文件；解包到干净目录后逐条执行，未复用本机任何 node_modules
-# 环境：Windows 11 / Node v26.13.1 / npm（本机默认版本）；执行时间 2026-12-12 02:38–02:39（+08:00）
-# 说明：下面每段都是该干净目录里的真实终端输出，命令与末行原样保留。
+# 3098 干净归档复跑（匿名 codeload 下载 zip 后解压，未使用本机 node_modules）
+# 验证对象：远端 main = 1d805e6f7da84d767070a72685488e822404f930（68 文件），本日志随后续一次仅追加日志的提交入库
+# Node v26.13.1 / npm 11.20.0 / 平台 Microsoft Windows NT 10.0.26300.0
 
-命令|npm install
-输出|added 192 packages in 45s
-输出|npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
-输出|npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
-结果|INSTALL_EXIT=0
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 
-命令|node scripts/report-ac1-coverage.mjs
-输出|# AC1 子类型覆盖自检（机器生成，勿手改）
-输出|# 生成命令：npm run check:ac1-coverage（等价于 node scripts/report-ac1-coverage.mjs；Node ≥22.18 原生擦除类型，不依赖 vite-node/tsx）
-输出|# 数据源：src/lib/mockData.ts 的 EVENTS，会员 M-2001；子类型清单见 src/lib/coverage.ts 的 REQUIRED_SUBTYPES
-输出|# 结论：5 大类 · 16 子类型 · 19 条事件 · 每类每子类型 ≥1 条 —— PASS
-输出|
-输出|断言|检查项|期望|实测|结论
-输出|断言|类别数|5|5|PASS
-输出|断言|需求点名子类型数|16|16|PASS
-输出|断言|数据中出现的子类型数（不得越界）|16|16|PASS
-输出|断言|每类每子类型至少 1 条事件|0 个空格子|0 个空格子|PASS
-输出|断言|每类事件 ≥2 条|0 个类不满足|0 个类不满足|PASS
-输出|断言|事件总数（首屏 8 条 / 每页 8 条）|19|19|PASS
-输出|
-输出|类别|子类型数|事件数
-输出|类别|互动记录|3|6
-输出|类别|活动参与|3|3
-输出|类别|资源对接|4|4
-输出|类别|服务工单|3|3
-输出|类别|合同变更|3|3
-输出|
-输出|明细|类别|子类型|条数|事件 id
-输出|明细|互动记录|拜访|2|ev-i-1901、ev-i-1904
-输出|明细|互动记录|电话沟通|2|ev-i-1902、ev-i-1905
-输出|明细|互动记录|微信沟通|2|ev-i-1903、ev-i-1906
-输出|明细|活动参与|报名|1|ev-a-1901
-输出|明细|活动参与|签到|1|ev-a-1902
-输出|明细|活动参与|缺席|1|ev-a-1903
-输出|明细|资源对接|发起|1|ev-m-1903
-输出|明细|资源对接|对方接受|1|ev-m-1902
-输出|明细|资源对接|撮合成功|1|ev-m-1901
-输出|明细|资源对接|关闭|1|ev-m-1904
-输出|明细|服务工单|报修|1|ev-s-1902
-输出|明细|服务工单|访客登记|1|ev-s-1903
-输出|明细|服务工单|会议室预订|1|ev-s-1901
-输出|明细|合同变更|续约|1|ev-c-1901
-输出|明细|合同变更|扩租|1|ev-c-1902
-输出|明细|合同变更|退租|1|ev-c-1903
-输出|
-输出|结果|PASS|退出码 0
-输出|
-输出|已写入 docs/checks/ac1-coverage.log（1739 字节）
-输出|NODE_SCRIPT_EXIT=0
+added 193 packages in 35s
 
-命令|npm run check:ac1-coverage
-输出|> clawhunt-3098-member-timeline@1.0.0 check:ac1-coverage
-输出|> node scripts/report-ac1-coverage.mjs
-输出|（输出与上一条完全相同：同一条脚本、同一份数据，末行如下）
-输出|结果|PASS|退出码 0
-输出|已写入 docs/checks/ac1-coverage.log（1739 字节）
-结果|NPM_CHECK_EXIT=0
+28 packages are looking for funding
+  run `npm fund` for details
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+INSTALL_EXIT=0
 
-命令|npm run typecheck
-输出|> clawhunt-3098-member-timeline@1.0.0 typecheck
-输出|> tsc --noEmit
-输出|（无其它输出）
-结果|TYPECHECK_EXIT=0
+> clawhunt-3098-member-timeline@1.0.0 check:ac1-coverage
+> tsx scripts/report-ac1-coverage.mjs
 
-命令|npm test
-输出| RUN  v3.2.7 <干净目录>/clawhunt-3098-member-timeline-main
-输出| Test Files  7 passed (7)
-输出|      Tests  20 passed (20)
-输出|   Duration  52.93s (transform 13.42s, setup 170.67s, collect 8.01s, tests 8.01s, environment 8.70s, prepare 1.45s)
-结果|TEST_EXIT=0
+# AC1 子类型覆盖自检（机器生成，勿手改）
+# 生成命令：npm run check:ac1-coverage（即 tsx scripts/report-ac1-coverage.mjs；tsx 已声明在 package.json 的 devDependencies，Node ≥18 均可跑）
+# 数据源：src/lib/mockData.ts 的 EVENTS，会员 M-2001；子类型清单见 src/lib/coverage.ts 的 REQUIRED_SUBTYPES
+# 结论：5 大类 · 16 子类型 · 32 条事件 · 每类每子类型 ≥2 条 —— PASS
 
-命令|git grep -n "fetch(" -- src ':!src/__tests__'
-输出|（无输出：0 命中）
-结果|GREP_EXIT=1（git grep 无匹配时返回 1，即「源码里没有浏览器 fetch 调用」这一断言成立）
+断言|检查项|期望|实测|结论
+断言|类别数|5|5|PASS
+断言|需求点名子类型数|16|16|PASS
+断言|数据中出现的子类型数（不得越界）|16|16|PASS
+断言|每类每子类型至少 2 条事件|0 个不足 2 条的格子|0 个不足 2 条的格子|PASS
+断言|每类事件 ≥2 条|0 个类不满足|0 个类不满足|PASS
+断言|事件总数（16 子类型 × 2；首屏 8 条 / 每页 8 条）|32|32|PASS
 
-结论|Node 原生类型擦除 + 显式 .ts 扩展名后，npm install 后直接 node 跑通；npm install / node 脚本 / npm 脚本 / typecheck / test 五项全绿。
+类别|子类型数|事件数
+类别|互动记录|3|6
+类别|活动参与|3|6
+类别|资源对接|4|8
+类别|服务工单|3|6
+类别|合同变更|3|6
+
+明细|类别|子类型|条数|事件 id
+明细|互动记录|拜访|2|ev-i-1901、ev-i-1904
+明细|互动记录|电话沟通|2|ev-i-1902、ev-i-1905
+明细|互动记录|微信沟通|2|ev-i-1903、ev-i-1906
+明细|活动参与|报名|2|ev-a-1901、ev-a-1904
+明细|活动参与|签到|2|ev-a-1902、ev-a-1905
+明细|活动参与|缺席|2|ev-a-1903、ev-a-1906
+明细|资源对接|发起|2|ev-m-1903、ev-m-1907
+明细|资源对接|对方接受|2|ev-m-1902、ev-m-1906
+明细|资源对接|撮合成功|2|ev-m-1901、ev-m-1905
+明细|资源对接|关闭|2|ev-m-1904、ev-m-1908
+明细|服务工单|报修|2|ev-s-1902、ev-s-1905
+明细|服务工单|访客登记|2|ev-s-1903、ev-s-1906
+明细|服务工单|会议室预订|2|ev-s-1901、ev-s-1904
+明细|合同变更|续约|2|ev-c-1901、ev-c-1904
+明细|合同变更|扩租|2|ev-c-1902、ev-c-1905
+明细|合同变更|退租|2|ev-c-1903、ev-c-1906
+
+结果|PASS|退出码 0
+
+已写入 docs/checks/ac1-coverage.log（1946 字节）
+COVERAGE_EXIT=0
+TSCB_EXIT=0
+
+> clawhunt-3098-member-timeline@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 E:/AI接单/Clawhunt/delivery/work/3098/clean-verify/r4b-anon/clawhunt-3098-member-timeline-main
+
+ ✓ src/__tests__/ac1-coverage.spec.ts (2 tests) 6ms
+stderr | src/__tests__/load-more.spec.tsx > 分页与滚动加载更多 > 首屏 8 条，点「加载更多」三次数完全部 32 条
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/__tests__/filters.spec.tsx > 类型多选筛选与时间范围筛选 > 只勾选互动记录时列表只剩互动事件
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/__tests__/ac2-summary-validation.spec.tsx > AC2 摘要不少于 10 字的校验 > 9 字提示校验错误，10 字通过校验并可提交
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/__tests__/ac1-sample.spec.tsx > AC1 时间线样例与 5 类事件图标 > 至少 15 条事件，5 类每类至少 2 条，图标互不相同
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/__tests__/ac4-navigation.spec.tsx > AC4 点击对接 / 活动事件跳转对应示意页 > 展开对接事件后点「查看商机详情」落到对应商机
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/__tests__/ac3-states.spec.tsx > AC3 四种状态 > 状态一：无任何事件空态
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/__tests__/ac2-summary-validation.spec.tsx > AC2 摘要不少于 10 字的校验 > 9 字提示校验错误，10 字通过校验并可提交
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ src/__tests__/filters.spec.tsx (4 tests) 1211ms
+   ✓ 类型多选筛选与时间范围筛选 > 只勾选互动记录时列表只剩互动事件  469ms
+ ✓ src/__tests__/ac4-navigation.spec.tsx (3 tests) 1228ms
+   ✓ AC4 点击对接 / 活动事件跳转对应示意页 > 展开对接事件后点「查看商机详情」落到对应商机  441ms
+   ✓ AC4 点击对接 / 活动事件跳转对应示意页 > 直接点对接事件卡片也跳到商机示意页  502ms
+ ✓ src/__tests__/ac2-summary-validation.spec.tsx (2 tests) 1422ms
+   ✓ AC2 摘要不少于 10 字的校验 > 9 字提示校验错误，10 字通过校验并可提交  1198ms
+ ✓ src/__tests__/load-more.spec.tsx (2 tests) 1436ms
+   ✓ 分页与滚动加载更多 > 首屏 8 条，点「加载更多」三次数完全部 32 条  940ms
+   ✓ 分页与滚动加载更多 > 滚动到页面底部自动加载下一页  495ms
+ ✓ src/__tests__/ac1-sample.spec.tsx (2 tests) 1511ms
+   ✓ AC1 时间线样例与 5 类事件图标 > 至少 15 条事件，5 类每类至少 2 条，图标互不相同  1011ms
+   ✓ AC1 时间线样例与 5 类事件图标 > 按发生时间倒序排列，每条都有时间与操作人  498ms
+ ✓ src/__tests__/ac3-states.spec.tsx (5 tests) 1820ms
+   ✓ AC3 四种状态 > 状态一：无任何事件空态  312ms
+   ✓ AC3 四种状态 > 状态二：筛选无结果  349ms
+   ✓ AC3 四种状态 > 状态三：加载失败可重试，重试只重取第 1 页（8 / 32 条）  730ms
+   ✓ AC3 四种状态 > 状态四：提交失败并保留已填内容  368ms
+
+ Test Files  7 passed (7)
+      Tests  20 passed (20)
+   Start at  03:16:05
+   Duration  33.34s (transform 11.04s, setup 162.46s, collect 3.44s, tests 8.64s, environment 8.99s, prepare 1.64s)
+
+TEST_EXIT=0
+# 说明：首次构建进程在 collecting 阶段被本机终端中断（无产物、无退出码），随后完整重跑一次；以下为重跑原文。
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 3913 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:   0.34 kB
+dist/assets/index-Bd7fREBO.css  201.32 kB │ gzip:  22.34 kB
+dist/assets/index-kkLLiNcu.js   568.24 kB │ gzip: 176.71 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 35.54s
+BUILD_EXIT=0

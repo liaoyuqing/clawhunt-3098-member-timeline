@@ -171,8 +171,10 @@ await shot('07-state-load-error');
 await page.locator('[data-testid="load-error-retry"]').click();
 await page.waitForSelector('[data-testid="timeline-list"]');
 const afterRetry = await page.locator('[data-testid="timeline-item"]').count();
+const retryCount = ((await page.locator('[data-testid="load-more-count"]').textContent()) || '').trim();
+const retryMoreBtn = await page.locator('[data-testid="load-more-btn"]').count();
 ac3Rows.push(
-  `AC3|加载失败可重试|${canonical('/members/M-2001/timeline?scenario=loadError')}|先见 503 错误块，点「重新加载」后恢复列表|503=${errText.includes('503')}；重试后条数=${afterRetry}|07-state-load-error.png`,
+  `AC3|加载失败可重试|${canonical('/members/M-2001/timeline?scenario=loadError')}|先见 503 错误块，点「重新加载」后只重取第 1 页，余下 11 条走「加载更多」|503=${errText.includes('503')}；重试后条数=${afterRetry}；计数=${retryCount}；加载更多按钮=${retryMoreBtn === 1}|07-state-load-error.png`,
 );
 
 await goto('/members/M-2001/timeline?scenario=submitError');

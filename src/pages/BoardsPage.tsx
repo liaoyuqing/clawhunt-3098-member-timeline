@@ -84,6 +84,7 @@ export function BoardsPage() {
             <TimelineLoadError
               message="时间线服务暂时不可用（503），可点击重试再取一次。"
               onRetry={() => undefined}
+              pageSize={8}
             />
           </Frame>
 

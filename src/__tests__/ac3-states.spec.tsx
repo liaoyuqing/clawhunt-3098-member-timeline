@@ -23,13 +23,24 @@ describe('AC3 四种状态', () => {
     await waitFor(() => expect(itemCount()).toBe(8));
   });
 
-  it('状态三：加载失败可重试', async () => {
+  it('状态三：加载失败可重试，重试只重取第 1 页（8 / 19 条）', async () => {
     renderAt('/members/M-2001/timeline?scenario=loadError');
     const error = await screen.findByTestId('load-error');
     expect(error.textContent).toContain('503');
+    expect(screen.getByTestId('load-error-hint').textContent).toContain('每页 8 条');
     fireEvent.click(screen.getByTestId('load-error-retry'));
     await waitForList();
     await waitFor(() => expect(itemCount()).toBe(8));
+    // 口径统一：19 条总数、每页 8 条，重试后回到首屏 8 条，余下 11 条走「加载更多」。
+    expect(screen.getByTestId('load-more-count').textContent).toContain('已加载 8 / 19 条');
+    expect(screen.getByTestId('load-more-count').textContent).toContain('每页 8 条');
+    expect(screen.getByTestId('load-more-btn')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('load-more-btn'));
+    await waitFor(() => expect(itemCount()).toBe(16));
+    expect(screen.getByTestId('load-more-count').textContent).toContain('已加载 16 / 19 条');
+    fireEvent.click(screen.getByTestId('load-more-btn'));
+    await waitFor(() => expect(itemCount()).toBe(19));
+    expect(screen.getByTestId('load-more-done')).toBeInTheDocument();
   });
 
   it('状态四：提交失败并保留已填内容', async () => {

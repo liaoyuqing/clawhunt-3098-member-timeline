@@ -35,11 +35,22 @@ export function TimelineFilterEmpty({ onClear }: { onClear: () => void }) {
   );
 }
 
-export function TimelineLoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+export function TimelineLoadError({
+  message,
+  onRetry,
+  pageSize,
+}: {
+  message: string;
+  onRetry: () => void;
+  /** 每页条数：让「重试只重取第 1 页」在错误态里看得见，而不是隐含约定。 */
+  pageSize?: number;
+}) {
   return (
     <section className="state-panel state-panel--error" data-testid="load-error">
       <Alert theme="error" title="时间线加载失败" message={message} />
-      <p className="state-panel__hint">已填写的表单内容与筛选条件不会因重新加载丢失。</p>
+      <p className="state-panel__hint" data-testid="load-error-hint">
+        {`重新加载只重取第 1 页${pageSize ? `（每页 ${pageSize} 条）` : ''}，其余事件继续用列表底部的「加载更多」续取；已填写的表单内容与筛选条件不会因重新加载丢失。`}
+      </p>
       <div className="state-panel__actions">
         <Button theme="primary" icon={<RefreshIcon />} data-testid="load-error-retry" onClick={onRetry}>
           重新加载
@@ -69,13 +80,15 @@ interface LoadMoreBarProps {
   hasMore: boolean;
   loading: boolean;
   onLoadMore: () => void;
+  /** 每页条数：把「首屏 8 条 / 共 19 条」的口径写进进度文案。 */
+  pageSize?: number;
 }
 
-export function LoadMoreBar({ loaded, total, hasMore, loading, onLoadMore }: LoadMoreBarProps) {
+export function LoadMoreBar({ loaded, total, hasMore, loading, onLoadMore, pageSize }: LoadMoreBarProps) {
   return (
     <div className="tl-loadmore" data-testid="load-more">
       <span className="tl-loadmore__count" data-testid="load-more-count">
-        已加载 {loaded} / {total} 条
+        已加载 {loaded} / {total} 条{pageSize ? ` · 每页 ${pageSize} 条` : ''}
       </span>
       {hasMore ? (
         <Button

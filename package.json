@@ -14,6 +14,8 @@
     "test:ac2": "vitest run src/__tests__/ac2-summary-validation.spec.tsx",
     "test:ac3": "vitest run src/__tests__/ac3-states.spec.tsx",
     "test:ac4": "vitest run src/__tests__/ac4-navigation.spec.tsx",
+    "check:ac1-coverage": "vite-node scripts/report-ac1-coverage.mjs",
+    "test:ac1-coverage": "vitest run src/__tests__/ac1-coverage.spec.ts",
     "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "dependencies": {

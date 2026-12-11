@@ -1,6 +1,6 @@
 AC|状态|入口|期望|实测|证据
 AC3|无事件空态|#/members/M-2999/timeline?scenario=empty|empty-state 可见|true|05-state-empty.png
 AC3|筛选无结果|contract + d30|filter-empty 可见且列表为空|true|06-state-filter-empty.png
-AC3|加载失败可重试|#/members/M-2001/timeline?scenario=loadError|先见 503 错误块，点「重新加载」后恢复列表|503=true；重试后条数=8|07-state-load-error.png
+AC3|加载失败可重试|#/members/M-2001/timeline?scenario=loadError|先见 503 错误块，点「重新加载」后只重取第 1 页，余下 11 条走「加载更多」|503=true；重试后条数=8；计数=已加载 8 / 19 条 · 每页 8 条；加载更多按钮=true|07-state-load-error.png
 AC3|提交失败保留内容|#/members/M-2001/timeline?scenario=submitError|submit-error 可见且摘要原样保留|保留=true|08-state-submit-error.png
 AC3|四状态画板|#/boards|frame-A..D 与 5 类样式示例齐备|画板数=4；样式示例数=5|12-boards.png

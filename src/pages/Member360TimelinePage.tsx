@@ -303,7 +303,9 @@ export function Member360TimelinePage() {
 
           {status === 'loading' ? <TimelineLoading /> : null}
 
-          {status === 'error' ? <TimelineLoadError message={errorText} onRetry={handleRetry} /> : null}
+          {status === 'error' ? (
+            <TimelineLoadError message={errorText} onRetry={handleRetry} pageSize={PAGE_SIZE} />
+          ) : null}
 
           {status === 'ready' && total === 0 && !isFiltering ? (
             <TimelineEmptyState onRecord={openDrawer} />
@@ -333,6 +335,7 @@ export function Member360TimelinePage() {
                 hasMore={hasMore}
                 loading={loadingMore}
                 onLoadMore={handleLoadMore}
+                pageSize={PAGE_SIZE}
               />
             </>
           ) : null}

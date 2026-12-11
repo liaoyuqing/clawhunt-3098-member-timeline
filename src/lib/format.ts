@@ -1,4 +1,4 @@
-import type { TimeRange } from './types';
+import type { TimeRange } from './types.ts';
 
 /** 原型固定演示时钟：所有「近 30 天 / 近 90 天」都相对这一时刻计算，保证截图与用例可复现。 */
 export const DEMO_NOW = '2026-12-10T10:00:00+08:00';

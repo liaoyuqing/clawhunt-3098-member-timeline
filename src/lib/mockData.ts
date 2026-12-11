@@ -1,5 +1,6 @@
-import { isoAt } from './format';
-import type { EventCategory, Member, MemberEvent } from './types';
+// 显式 .ts 扩展名：coverage 自检脚本用 `node` 直接加载本文件，Node ESM 不补后缀。
+import { isoAt } from './format.ts';
+import type { EventCategory, Member, MemberEvent } from './types.ts';
 
 /**
  * 虚构样例数据：会员、联系人、商机、活动全部为演示用途编造，与任何真实企业无关。

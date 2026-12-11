@@ -4,6 +4,7 @@
 「记录互动」抽屉、4 种状态（空态 / 筛选无结果 / 加载失败 / 提交失败）、以及对接事件与活动事件的跳转落点。
 
 全部数据为内存桩（`src/lib/mockApi.ts`），不发起任何真实网络请求，不含真实客户信息。
+运行要求 **Node ≥ 22.18**：`npm run check:ac1-coverage` 用 `node` 直接加载 `src/lib/*.ts`（显式 `.ts` 扩展名 + Node 原生类型擦除），不依赖 vite-node / tsx 等传递依赖。
 
 ## 技术栈
 
@@ -63,7 +64,7 @@ node scripts/record-ac4-clicks.mjs       # 写入 docs/evidence/13-ac4-clickthro
 ## AC1 子类型覆盖（机器核对）
 
 需求点名的 5 大类 · 16 子类型逐条对到真实事件，复核命令 `npm run check:ac1-coverage`
-（写 `docs/checks/ac1-coverage.log`）：
+（等价于 `node scripts/report-ac1-coverage.mjs`，写 `docs/checks/ac1-coverage.log`；`npm install` 后即可运行）：
 
 | 类别 | 需求点名子类型 | 事件 id（条数） |
 | --- | --- | --- |
@@ -74,7 +75,8 @@ node scripts/record-ac4-clicks.mjs       # 写入 docs/evidence/13-ac4-clickthro
 | 合同变更 | 续约 / 扩租 / 退租 | ev-c-1901；ev-c-1902；ev-c-1903（各 1） |
 
 合计 19 条事件、16 个唯一子类型；断言同时校验「无需求外子类型」「每类 ≥2 条」，逻辑见 `src/lib/coverage.ts`，
-用例见 `src/__tests__/ac1-coverage.spec.ts`。
+用例见 `src/__tests__/ac1-coverage.spec.ts`。运行期无外部服务：`git grep -n "fetch(" -- src ':!src/__tests__'`
+0 命中（源码里带 fetch 字样的只有 mockApi 的函数名 `fetchTimeline`），不连数据库、不请求任何域名。
 
 ## 原型入口（hash 路由）
 

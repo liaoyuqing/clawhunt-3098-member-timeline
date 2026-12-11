@@ -14,7 +14,7 @@ const lines = [];
 const verdict = (pass) => (pass ? 'PASS' : 'FAIL');
 
 lines.push('# AC1 子类型覆盖自检（机器生成，勿手改）');
-lines.push('# 生成命令：npm run check:ac1-coverage（内部走 vite-node scripts/report-ac1-coverage.mjs）');
+lines.push('# 生成命令：npm run check:ac1-coverage（等价于 node scripts/report-ac1-coverage.mjs；Node ≥22.18 原生擦除类型，不依赖 vite-node/tsx）');
 lines.push('# 数据源：src/lib/mockData.ts 的 EVENTS，会员 M-2001；子类型清单见 src/lib/coverage.ts 的 REQUIRED_SUBTYPES');
 lines.push(`# 结论：${report.categoryTotal} 大类 · ${report.requiredSubtypeTotal} 子类型 · ${report.eventTotal} 条事件 · 每类每子类型 ≥1 条 —— ${verdict(report.ok)}`);
 lines.push('');

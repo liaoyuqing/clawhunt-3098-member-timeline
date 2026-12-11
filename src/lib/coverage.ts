@@ -3,8 +3,10 @@
 //   scripts/report-ac1-coverage.mjs -> docs/checks/ac1-coverage.log
 //   src/__tests__/ac1-coverage.spec.ts -> npm test
 
-import { CATEGORY_META, CATEGORY_ORDER, EVENTS } from './mockData';
-import type { EventCategory, MemberEvent } from './types';
+// 显式 .ts 扩展名：本文件既要被 Vite/Vitest 打包，也要被 `node scripts/report-ac1-coverage.mjs`
+// 直接加载。Node 的 ESM 解析不做扩展名补全，写全后缀才能让「npm install 后直接 node 跑」成立。
+import { CATEGORY_META, CATEGORY_ORDER, EVENTS } from './mockData.ts';
+import type { EventCategory, MemberEvent } from './types.ts';
 
 /** 需求原文点名的 16 个子类型：互动 3 · 活动 3 · 对接 4 · 服务 3 · 合同 3。 */
 export const REQUIRED_SUBTYPES: Record<EventCategory, readonly string[]> = {

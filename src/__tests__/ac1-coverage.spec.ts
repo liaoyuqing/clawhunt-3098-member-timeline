@@ -6,22 +6,22 @@ import { CATEGORY_ORDER } from '../lib/mockData';
 describe('AC1 子类型覆盖自检', () => {
   const report = buildCoverage('M-2001');
 
-  it('5 大类 · 16 子类型 · 19 条事件，每类每子类型 ≥1 条', () => {
+  it('5 大类 · 16 子类型 · 32 条事件，每类每子类型 ≥2 条', () => {
     expect(report.categoryTotal).toBe(5);
     expect(report.requiredSubtypeTotal).toBe(16);
     expect(report.subtypeTotal).toBe(16);
-    expect(report.eventTotal).toBe(19);
+    expect(report.eventTotal).toBe(32);
     expect(report.issues).toEqual([]);
     expect(report.ok).toBe(true);
     for (const cell of report.cells) {
-      expect(cell.eventIds.length, `${cell.label}/${cell.subtype}`).toBeGreaterThanOrEqual(1);
+      expect(cell.eventIds.length, `${cell.label}/${cell.subtype}`).toBeGreaterThanOrEqual(2);
     }
   });
 
-  it('每个类别至少 2 条事件，且只出现需求点名的子类型', () => {
+  it('每个类别的事件数 = 子类型数 × ≥2，且只出现需求点名的子类型', () => {
     for (const category of CATEGORY_ORDER) {
       const row = report.perCategory.find((item) => item.category === category);
-      expect(row?.count, category).toBeGreaterThanOrEqual(2);
+      expect(row?.count, category).toBeGreaterThanOrEqual(2 * REQUIRED_SUBTYPES[category].length);
       expect(row?.subtypes).toBe(REQUIRED_SUBTYPES[category].length);
       expect(REQUIRED_SUBTYPES[category].length).toBeGreaterThanOrEqual(3);
     }

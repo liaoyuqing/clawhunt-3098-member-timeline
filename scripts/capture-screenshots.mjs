@@ -108,7 +108,7 @@ const iconSet = [...new Set(catalog.map((row) => row.iconKey))].sort();
 ac1Rows.push(
   `AC1|汇总|事件总数=${catalog.length}|互动记录=${byCategory.interaction || 0}|活动参与=${byCategory.activity || 0}|资源对接=${byCategory.match || 0}|服务工单=${byCategory.service || 0}|合同变更=${byCategory.contract || 0}|不同图标数=${iconSet.length}|图标集合=${iconSet.join(',')}`,
 );
-await shot('01-timeline-all-19');
+await shot('01-timeline-all-32');
 
 // 展开一条对接事件的详情，证明「可展开详情 + 跳转按钮」
 await page.locator('[data-testid="toggle-ev-m-1901"]').click();
@@ -174,7 +174,7 @@ const afterRetry = await page.locator('[data-testid="timeline-item"]').count();
 const retryCount = ((await page.locator('[data-testid="load-more-count"]').textContent()) || '').trim();
 const retryMoreBtn = await page.locator('[data-testid="load-more-btn"]').count();
 ac3Rows.push(
-  `AC3|加载失败可重试|${canonical('/members/M-2001/timeline?scenario=loadError')}|先见 503 错误块，点「重新加载」后只重取第 1 页，余下 11 条走「加载更多」|503=${errText.includes('503')}；重试后条数=${afterRetry}；计数=${retryCount}；加载更多按钮=${retryMoreBtn === 1}|07-state-load-error.png`,
+  `AC3|加载失败可重试|${canonical('/members/M-2001/timeline?scenario=loadError')}|先见 503 错误块，点「重新加载」后只重取第 1 页，余下 24 条走「加载更多」|503=${errText.includes('503')}；重试后条数=${afterRetry}；计数=${retryCount}；加载更多按钮=${retryMoreBtn === 1}|07-state-load-error.png`,
 );
 
 await goto('/members/M-2001/timeline?scenario=submitError');

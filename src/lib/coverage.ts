@@ -3,8 +3,8 @@
 //   scripts/report-ac1-coverage.mjs -> docs/checks/ac1-coverage.log
 //   src/__tests__/ac1-coverage.spec.ts -> npm test
 
-// 显式 .ts 扩展名：本文件既要被 Vite/Vitest 打包，也要被 `node scripts/report-ac1-coverage.mjs`
-// 直接加载。Node 的 ESM 解析不做扩展名补全，写全后缀才能让「npm install 后直接 node 跑」成立。
+// 显式 .ts 扩展名：本文件既要被 Vite/Vitest 打包，也要被 `tsx scripts/report-ac1-coverage.mjs`
+// 直接加载（tsx 已在 devDependencies 声明），写全后缀避免不同加载器的解析差异。
 import { CATEGORY_META, CATEGORY_ORDER, EVENTS } from './mockData.ts';
 import type { EventCategory, MemberEvent } from './types.ts';
 
@@ -61,7 +61,9 @@ export function buildCoverage(memberId = 'M-2001', events: MemberEvent[] = EVENT
     }
     for (const subtype of declared) {
       const hits = inCategory.filter((event) => event.subtype === subtype);
-      if (hits.length === 0) issues.push(`${label} / ${subtype}：没有任何事件`);
+      if (hits.length < 2) {
+        issues.push(`${label} / ${subtype}：仅 ${hits.length} 条事件，每个子类型至少需要 2 条`);
+      }
       cells.push({ category, label, subtype, eventIds: hits.map((event) => event.id) });
     }
     for (const event of inCategory) {

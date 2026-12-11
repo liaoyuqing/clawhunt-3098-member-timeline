@@ -118,7 +118,7 @@ export function BoardsPage() {
         <h2 className="board-section__title">三、可点击原型入口</h2>
         <ul className="board-links">
           <li>
-            <Link to="/members/M-2001/timeline">正常数据：19 条事件、5 类事件类型 + 3 档时间范围筛选、滚动加载更多</Link>
+            <Link to="/members/M-2001/timeline">正常数据：32 条事件、5 类事件类型 + 3 档时间范围筛选、滚动加载更多</Link>
           </li>
           <li>
             <Link to="/members/M-2999/timeline?scenario=empty">无任何事件会员：0 条事件空态</Link>

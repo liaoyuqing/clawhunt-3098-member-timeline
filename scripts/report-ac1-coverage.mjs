@@ -14,20 +14,20 @@ const lines = [];
 const verdict = (pass) => (pass ? 'PASS' : 'FAIL');
 
 lines.push('# AC1 子类型覆盖自检（机器生成，勿手改）');
-lines.push('# 生成命令：npm run check:ac1-coverage（等价于 node scripts/report-ac1-coverage.mjs；Node ≥22.18 原生擦除类型，不依赖 vite-node/tsx）');
+lines.push('# 生成命令：npm run check:ac1-coverage（即 tsx scripts/report-ac1-coverage.mjs；tsx 已声明在 package.json 的 devDependencies，Node ≥18 均可跑）');
 lines.push('# 数据源：src/lib/mockData.ts 的 EVENTS，会员 M-2001；子类型清单见 src/lib/coverage.ts 的 REQUIRED_SUBTYPES');
-lines.push(`# 结论：${report.categoryTotal} 大类 · ${report.requiredSubtypeTotal} 子类型 · ${report.eventTotal} 条事件 · 每类每子类型 ≥1 条 —— ${verdict(report.ok)}`);
+lines.push(`# 结论：${report.categoryTotal} 大类 · ${report.requiredSubtypeTotal} 子类型 · ${report.eventTotal} 条事件 · 每类每子类型 ≥2 条 —— ${verdict(report.ok)}`);
 lines.push('');
 
 lines.push('断言|检查项|期望|实测|结论');
 lines.push(`断言|类别数|5|${report.categoryTotal}|${verdict(report.categoryTotal === 5)}`);
 lines.push(`断言|需求点名子类型数|16|${report.requiredSubtypeTotal}|${verdict(report.requiredSubtypeTotal === 16)}`);
 lines.push(`断言|数据中出现的子类型数（不得越界）|16|${report.subtypeTotal}|${verdict(report.subtypeTotal === 16)}`);
-const emptyCells = report.cells.filter((cell) => cell.eventIds.length === 0);
-lines.push(`断言|每类每子类型至少 1 条事件|0 个空格子|${emptyCells.length} 个空格子|${verdict(emptyCells.length === 0)}`);
+const thinCells = report.cells.filter((cell) => cell.eventIds.length < 2);
+lines.push(`断言|每类每子类型至少 2 条事件|0 个不足 2 条的格子|${thinCells.length} 个不足 2 条的格子|${verdict(thinCells.length === 0)}`);
 const thinCategories = report.perCategory.filter((row) => row.count < 2);
 lines.push(`断言|每类事件 ≥2 条|0 个类不满足|${thinCategories.length} 个类不满足|${verdict(thinCategories.length === 0)}`);
-lines.push(`断言|事件总数（首屏 8 条 / 每页 8 条）|19|${report.eventTotal}|${verdict(report.eventTotal === 19)}`);
+lines.push(`断言|事件总数（16 子类型 × 2；首屏 8 条 / 每页 8 条）|32|${report.eventTotal}|${verdict(report.eventTotal === 32)}`);
 lines.push('');
 
 lines.push('类别|子类型数|事件数');

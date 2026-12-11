@@ -1,1 +1,4 @@
-TYPECHECK_EXIT=0
+
+> clawhunt-3098-member-timeline@1.0.0 typecheck
+> tsc --noEmit
+

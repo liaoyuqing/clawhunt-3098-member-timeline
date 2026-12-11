@@ -18,7 +18,9 @@ describe('AC4 点击对接 / 活动事件跳转对应示意页', () => {
   it('直接点对接事件卡片也跳到商机示意页', async () => {
     renderAt('/members/M-2001/timeline');
     await waitForList();
-    fireEvent.click(screen.getByLabelText('打开拓元物流 · 仓储托管对接详情'));
+    // 拓元物流那条排在第 9 位，属于第 2 页；先点「加载更多」把它取出来，模拟真实浏览顺序。
+    fireEvent.click(screen.getByTestId('load-more-btn'));
+    fireEvent.click(await screen.findByLabelText('打开拓元物流 · 仓储托管对接详情'));
     const stub = await screen.findByTestId('stub-page');
     expect(stub.getAttribute('data-stub')).toBe('opportunity');
     expect(screen.getByTestId('stub-code').textContent).toBe('OPP-3102');
@@ -36,6 +38,6 @@ describe('AC4 点击对接 / 活动事件跳转对应示意页', () => {
 
     fireEvent.click(screen.getByTestId('stub-back'));
     await waitForList();
-    expect(screen.getByTestId('timeline-count').textContent).toContain('19 条事件');
+    expect(screen.getByTestId('timeline-count').textContent).toContain('32 条事件');
   });
 });

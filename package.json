@@ -5,7 +5,7 @@
   "type": "module",
   "description": "会员空间平台 会员 360 时间线标签页可点击原型（React + TypeScript + TDesign，虚构数据）",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "test:ac2": "vitest run src/__tests__/ac2-summary-validation.spec.tsx",
     "test:ac3": "vitest run src/__tests__/ac3-states.spec.tsx",
     "test:ac4": "vitest run src/__tests__/ac4-navigation.spec.tsx",
-    "check:ac1-coverage": "node scripts/report-ac1-coverage.mjs",
+    "check:ac1-coverage": "tsx scripts/report-ac1-coverage.mjs",
     "test:ac1-coverage": "vitest run src/__tests__/ac1-coverage.spec.ts",
     "screenshots": "node scripts/capture-screenshots.mjs"
   },
@@ -37,6 +37,7 @@
     "@vitejs/plugin-react": "5.2.0",
     "jsdom": "26.1.0",
     "playwright-core": "1.65.2",
+    "tsx": "^4.23.15",
     "typescript": "5.9.3",
     "vite": "7.3.8",
     "vitest": "3.2.7"

@@ -80,7 +80,7 @@ interface LoadMoreBarProps {
   hasMore: boolean;
   loading: boolean;
   onLoadMore: () => void;
-  /** 每页条数：把「首屏 8 条 / 共 19 条」的口径写进进度文案。 */
+  /** 每页条数：把「首屏 8 条 / 共 32 条」的口径写进进度文案。 */
   pageSize?: number;
 }
 
